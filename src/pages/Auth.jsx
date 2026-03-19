@@ -3,11 +3,12 @@ import { useForm } from "react-hook-form";
 import { AuthContext } from "../context/AuthContext";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+
 export default function Home() {
     const [mode, setMode] = useState("signup");
     const [error, setError] = useState(null);
     const { register, handleSubmit, formState: { errors } } = useForm();
-    const { signUp, user, logout, login } = useContext(AuthContext);
+    const { signUp, login } = useAuth();
     const navigate = useNavigate();
     function onSubmit(data){
         setError(null);
@@ -23,14 +24,12 @@ export default function Home() {
             else{
                 setError(result.error);
             }
-        console.log(result);
+       
     }
     return (
         <div className="page">
             <div className="container">
                 <div className="auth-container">
-                    {user && <p>user logged in: {user.email}</p> }
-                    <button onClick={() => logout()}>Logout</button>
                     <h1 className="page-title">{mode === "signup" ? "Sign Up" : "Login"}</h1>
                     <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
                         {error && <div className="error-massage">{error}</div>}
@@ -71,4 +70,9 @@ export default function Home() {
 
         </div>
     )
+}
+
+export function useAuth() {
+    const context = useContext(AuthContext);
+    return context;
 }

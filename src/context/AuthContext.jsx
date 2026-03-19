@@ -1,6 +1,7 @@
 
-import { createContext, useState } from "react";
+import { createContext, useState, useContext } from "react";
 import { set } from "react-hook-form";
+
 
 export const AuthContext = createContext(null);
 export default function Provider({ children }) {
@@ -44,3 +45,7 @@ export default function Provider({ children }) {
         {children}
     </AuthContext.Provider>
 }
+
+export const useAuth = () => {
+    return useContext(AuthContext);
+};

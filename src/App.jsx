@@ -9,7 +9,7 @@ import Checkout from './pages/checkout'
 import Auth from './pages/Auth'
 import Navbar from './components/Navbar'
 import AuthProvider from './context/AuthContext';
-
+import ProductDetail from './pages/ProductDetail'
 
 function App() {
   return (
@@ -21,6 +21,10 @@ function App() {
       <Route path="/" element={<Home />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/auth" element={<Auth />} />
+      <Route path="/products/:id" element={<ProductDetail />} />
+      
+      
+
     </Routes>
   </div>
   </AuthProvider>

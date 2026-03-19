@@ -1,9 +1,11 @@
 const products = [
+
   {
     id: 1,
     name: "Wireless Headphones",
     price: 99.99,
     image:
+      
       "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
     description:
       "Premium wireless headphones with noise cancellation and 30-hour battery life. Perfect for music lovers and professionals.",
