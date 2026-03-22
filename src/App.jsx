@@ -5,15 +5,16 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
-import Checkout from './pages/checkout'
 import Auth from './pages/Auth'
 import Navbar from './components/Navbar'
 import AuthProvider from './context/AuthContext';
 import ProductDetail from './pages/ProductDetail'
-
+import CartProvider from './context/CartContext'
+import Checkout from './pages/checkout'
 function App() {
   return (
   <AuthProvider>
+    <CartProvider>
   <div className="app">
     <Navbar />
 
@@ -27,6 +28,7 @@ function App() {
 
     </Routes>
   </div>
+  </CartProvider>
   </AuthProvider>
 );
    

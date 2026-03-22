@@ -4,7 +4,7 @@ import { set } from "react-hook-form";
 
 
 export const AuthContext = createContext(null);
-export default function Provider({ children }) {
+export default function AuthProvider({ children }) {
     const [user, setUser] = useState(
         localStorage.getItem("currentUserEmail") ? { email: localStorage.getItem("currentUserEmail") } : null
     );
